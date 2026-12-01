@@ -86,7 +86,7 @@
       const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
       track.scrollBy({
         left: direction * (slide.offsetWidth + gap),
-        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
       });
     }
 
@@ -95,6 +95,10 @@
     track.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
     track.addEventListener('keydown', (event) => {
+      if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         go(-1);

@@ -25,13 +25,13 @@ if ($label === '') {
 }
 
 $slide_class = 'component-carousel__slide shrink-0 snap-start basis-full'
-    . ($per_view >= 2 ? ' md:basis-1/2' : '')
-    . ($per_view >= 3 ? ' lg:basis-1/3' : '');
+    . ($per_view >= 2 ? ' md:basis-[calc((100%-1rem)/2)]' : '')
+    . ($per_view >= 3 ? ' lg:basis-[calc((100%-2rem)/3)]' : '');
 $control_class = 'component-carousel__control inline-flex size-8 items-center justify-center rounded-full border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50';
 $svg = 'class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
 ?>
 <div<?php $args->the_attributes(); ?> data-carousel role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr($label); ?>">
-    <div class="component-carousel__track flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-carousel-track tabindex="0">
+    <div class="component-carousel__track flex snap-x snap-mandatory gap-4 overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-carousel-track tabindex="0">
         <?php foreach ($items as $index => $item) : ?>
             <div class="<?php echo esc_attr($slide_class); ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'tailpress'), $index + 1, $total)); ?>">
                 <?php echo $item instanceof ComponentView ? $item : component('card', $item); ?>
