@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/text-media",
+  "title": "Text and media",
+  "description": "Text beside an image with optional links.",
+  "category": "design",
+  "icon": "align-pull-left",
+  "keywords": [
+    "text-media",
+    "tailpress",
+    "component"
+  ],
+  "acf": {
+    "mode": "preview"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/carousel",
+  "title": "Carousel",
+  "description": "Scrollable slides of cards.",
+  "category": "design",
+  "icon": "images-alt2",
+  "keywords": [
+    "carousel",
+    "tailpress",
+    "component"
+  ],
+  "acf": {
+    "mode": "preview"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  }
+}

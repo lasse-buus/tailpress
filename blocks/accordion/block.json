@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/accordion",
+  "title": "Accordion",
+  "description": "Collapsible items; one or several open at a time.",
+  "category": "design",
+  "icon": "list-view",
+  "keywords": [
+    "accordion",
+    "tailpress",
+    "component"
+  ],
+  "acf": {
+    "mode": "preview"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  }
+}

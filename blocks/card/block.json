@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/card",
+  "title": "Card",
+  "description": "Image, title, description and optional link.",
+  "category": "design",
+  "icon": "index-card",
+  "keywords": [
+    "card",
+    "tailpress",
+    "component"
+  ],
+  "acf": {
+    "mode": "preview"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  }
+}

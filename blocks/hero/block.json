@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/hero",
+  "title": "Hero",
+  "description": "Headline section with optional image and links.",
+  "category": "design",
+  "icon": "cover-image",
+  "keywords": [
+    "hero",
+    "tailpress",
+    "component"
+  ],
+  "acf": {
+    "mode": "preview"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  }
+}
