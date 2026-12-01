@@ -45,7 +45,7 @@ $content_component = component('content', [
         [
             'label' => __('Read documentation', 'tailpress'),
             'href' => '#',
-            'variant' => 'ghost',
+            'variant' => 'outline',
         ],
     ],
 ]);
