@@ -21,6 +21,9 @@ $inner_class = $image_id > 0
     ? 'component-hero__inner grid items-center gap-10 lg:grid-cols-2'
     : 'component-hero__inner';
 $copy_class = 'component-hero__copy flex flex-col gap-4' . ($align === 'center' ? ' items-center' : '');
+if (component_image_id($args->get('background_image_id')) > 0) {
+    $copy_class .= ' rounded-xl bg-background/85 backdrop-blur p-8 max-w-2xl' . ($align === 'center' ? ' mx-auto' : '');
+}
 ?>
 <section<?php $args->the_attributes(); ?>>
     <div class="<?php echo esc_attr($inner_class); ?>">

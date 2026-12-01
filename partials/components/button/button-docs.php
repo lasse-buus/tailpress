@@ -24,8 +24,10 @@ return [
         ['title' => 'Default', 'args' => ['label' => 'Get in touch', 'href' => '#']],
         ['title' => 'Secondary', 'args' => ['label' => 'Our services', 'href' => '#', 'variant' => 'secondary']],
         ['title' => 'Outline', 'args' => ['label' => 'Learn more', 'href' => '#', 'variant' => 'outline']],
+        ['title' => 'Ghost', 'args' => ['label' => 'Skip for now', 'href' => '#', 'variant' => 'ghost']],
         ['title' => 'Destructive', 'args' => ['label' => 'Delete account', 'href' => '#', 'variant' => 'destructive']],
+        ['title' => 'Link', 'args' => ['label' => 'Read the details', 'href' => '#', 'variant' => 'link']],
         ['title' => 'Small', 'args' => ['label' => 'Sign up', 'href' => '#', 'size' => 'sm']],
-        ['title' => 'Large link opening in a new tab', 'args' => ['label' => 'Visit our blog', 'href' => 'https://example.com', 'size' => 'lg', 'target' => '_blank']],
+        ['title' => 'Large, opens in a new tab', 'args' => ['label' => 'Visit our blog', 'href' => 'https://example.com', 'size' => 'lg', 'target' => '_blank']],
     ],
 ];

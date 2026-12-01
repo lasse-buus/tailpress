@@ -41,3 +41,11 @@ if ($img) {
     tp_assert_not_contains('Array', $hb, 'hero background style has no array noise');
 }
 if ($img) { tp_assert_contains('bg-cover', (string) component('hero', ['title' => 'H', 'background_image_id' => $img]), 'hero background covers'); }
+if ($img) {
+    $hp = (string) component('hero', ['title' => 'H', 'background_image_id' => $img]);
+    tp_assert_contains('bg-background/85 backdrop-blur p-8 max-w-2xl', $hp, 'hero copy panel with background image');
+    tp_assert_not_contains('mx-auto', $hp, 'left hero panel not centred');
+    tp_assert_contains('max-w-2xl mx-auto', (string) component('hero', ['title' => 'H', 'align' => 'center', 'background_image_id' => $img]), 'centred hero panel is centred');
+    tp_assert_not_contains('backdrop-blur', (string) component('hero', ['title' => 'H', 'image_id' => $img]), 'no panel without background image');
+    tp_assert_not_contains('backdrop-blur', (string) component('hero', ['title' => 'H']), 'no panel on plain hero');
+}

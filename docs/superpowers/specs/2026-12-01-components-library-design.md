@@ -211,7 +211,7 @@ return [
     'args'        => [                           // arguments table
         ['name' => 'items', 'type' => 'array', 'default' => '[]', 'description' => '…'],
     ],
-    'examples'    => [                           // 1–6; first one is the hero preview
+    'examples'    => [                           // 1–8; first one is the hero preview
         ['title' => 'Default', 'args' => [ /* plain component() args */ ]],
     ],
 ];
