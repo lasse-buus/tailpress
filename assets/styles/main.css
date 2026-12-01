@@ -200,7 +200,7 @@ body.menu-open {
 /* Mobile: right-side sheet. */
 .site-menu-overlay {
   position: fixed;
-  top: 0;
+  top: var(--wp-admin--admin-bar--height, 0px);
   right: 0;
   bottom: 0;
   z-index: 50;
@@ -229,7 +229,7 @@ body.menu-open {
 
 .site-menu-backdrop {
   position: fixed;
-  inset: 0;
+  inset: var(--wp-admin--admin-bar--height, 0px) 0 0 0;
   z-index: 40;
   background: color-mix(in oklab, var(--foreground) 40%, transparent);
 }
@@ -326,6 +326,25 @@ body.menu-open {
 .site-menu-list .sub-menu .sub-menu {
   margin-left: 0.65rem;
   padding-left: 0.75rem;
+}
+
+/* WP admin bar offset (bar is absolute below 601px, so no offset there). */
+.site-header {
+  top: var(--wp-admin--admin-bar--height, 0px);
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    top: 0;
+  }
+
+  .site-menu-overlay {
+    top: 0;
+  }
+
+  .site-menu-backdrop {
+    inset: 0;
+  }
 }
 
 /* No JS: nav is a stacked list below the header bar. */
@@ -557,76 +576,6 @@ html:not(.js) .sub-menu[hidden] {
   .prose li + li {
     margin-top: 0.25em;
   }
-}
-
-.site-footer {
-  background: var(--background);
-}
-
-.footer-nav {
-  margin: 0 auto;
-}
-
-.footer-menu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem 1.5rem;
-}
-
-.footer-menu a {
-  display: inline-block;
-  text-decoration: none;
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.footer-menu a:hover {
-  color: var(--foreground);
-}
-
-.footer-socials {
-  list-style: none;
-  margin: 1.75rem 0 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.footer-socials li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-}
-
-.footer-social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  color: var(--muted-foreground);
-}
-
-.footer-social-link svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  fill: currentcolor;
-}
-
-.footer-copy {
-  margin-top: 1.75rem;
 }
 
 /* Accordion */
