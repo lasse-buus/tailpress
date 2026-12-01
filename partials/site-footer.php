@@ -23,6 +23,7 @@ $tagline = trim((string) get_bloginfo('description'));
 $logo = tailpress_site_logo('h-8 w-auto');
 $columns = tailpress_footer_columns();
 $contacts = tailpress_contact_details();
+$grid = tailpress_footer_grid_classes(count($columns));
 
 $social_links = [
 	'facebook' => [
@@ -44,8 +45,8 @@ $social_links = [
 $active_socials = array_filter($social_links, static fn(array $item): bool => !empty($item['url']));
 ?>
 <footer class="site-footer mt-auto border-t border-border bg-background">
-	<div class="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 md:grid-cols-[2fr_repeat(auto-fit,minmax(10rem,1fr))]">
-		<div class="flex flex-col gap-4">
+	<div class="<?php echo esc_attr(trim('mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 ' . $grid['grid'])); ?>">
+		<div class="<?php echo esc_attr(trim('flex flex-col gap-4 ' . $grid['brand'])); ?>">
 			<a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo inline-flex items-center text-lg font-semibold text-foreground"<?php echo $logo !== '' ? ' aria-label="' . esc_attr($site_name) . '"' : ''; ?>>
 				<?php echo $logo !== '' ? $logo : esc_html($site_name); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_get_attachment_image output. 
 				?>

@@ -19,6 +19,7 @@ try {
     set_theme_mod('nav_menu_locations', array_diff_key($saved_locations, ['footer' => 1]));
     $f = $render();
     tp_assert(substr_count($f, '<nav') === 0, 'no menu: no column nav');
+    tp_assert_not_contains('grid-cols', $f, 'no menu: brand only, no column template');
     tp_assert_contains(esc_html(get_bloginfo('name')), $f, 'no menu: brand shows site name');
     tp_assert_not_contains('<address', $f, 'no contact: no address');
     tp_assert_not_contains('footer-socials', $f, 'no socials: no list');
@@ -44,6 +45,15 @@ try {
     tp_assert_contains('>A1</a>', $f, 'A1 link');
     tp_assert_contains('>A2</a>', $f, 'A2 link');
     tp_assert(substr_count($f, '<ul') === 1, 'only column A has a ul');
+    tp_assert_contains('md:grid-cols-2 lg:grid-cols-[2fr_repeat(2,minmax(0,1fr))]', $f, 'two columns: grid template rendered');
+
+    // Grid classes per column count.
+    tp_assert(tailpress_footer_grid_classes(0) === ['grid' => '', 'brand' => ''], 'grid: 0 columns has no column template');
+    tp_assert(tailpress_footer_grid_classes(2)['grid'] === 'md:grid-cols-2 lg:grid-cols-[2fr_repeat(2,minmax(0,1fr))]', 'grid: 2 columns');
+    tp_assert(tailpress_footer_grid_classes(4)['grid'] === 'md:grid-cols-2 lg:grid-cols-[2fr_repeat(4,minmax(0,1fr))]', 'grid: 4 columns');
+    tp_assert(tailpress_footer_grid_classes(7)['grid'] === tailpress_footer_grid_classes(4)['grid'], 'grid: 5+ columns wrap in rows of four');
+    tp_assert(tailpress_footer_grid_classes(7)['brand'] === 'lg:row-span-2', 'grid: 5+ brand spans rows');
+    tp_assert_not_contains('auto-fit', (string) file_get_contents(get_template_directory() . '/partials/site-footer.php'), 'footer: no invalid auto-fit template');
 
     // Contact.
     update_field('mail', 'hi@example.com', 'option');
@@ -67,6 +77,13 @@ try {
     foreach (['partials/site-footer.php', 'footer.php'] as $file) {
         tp_assert(!preg_match('/#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl|oklch)a?\(/', (string) file_get_contents(get_template_directory() . '/' . $file)), "{$file} has no hardcoded colours");
     }
+
+    // Built CSS has the column templates (valid tracks, no auto-fit).
+    $built = (string) file_get_contents(get_template_directory() . '/dist/styles/main.min.css');
+    foreach ([1, 2, 3, 4] as $n) {
+        tp_assert(preg_match('/grid-template-columns:\s*2fr repeat\(' . $n . ',\s*minmax\(0,\s*1fr\)\)/', $built) === 1, "built css has {$n}-column footer template");
+    }
+    tp_assert_contains('.lg\\:row-span-2', $built, 'built css has lg:row-span-2');
 
     // Admin bar offset.
     $css = (string) file_get_contents(get_template_directory() . '/assets/styles/main.css');
