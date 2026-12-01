@@ -2,7 +2,8 @@
 $card = (string) component('card', ['title' => 'T', 'description' => 'D']);
 tp_assert_contains('rounded-xl border bg-card text-card-foreground shadow-sm', $card, 'card root shadcn classes');
 tp_assert_contains('component-card__header', $card, 'card header');
-tp_assert_contains('component-card__content', $card, 'card content');
+tp_assert_not_contains('component-card__content', $card, 'no content element without after_title');
+tp_assert_contains('component-card__content', (string) component('card', ['title' => 'T', 'after_title' => [component_html('<p>x</p>')]]), 'content element with after_title');
 tp_assert_not_contains('component-card__footer', $card, 'no footer without actions');
 $with = (string) component('card', ['title' => 'T', 'button' => ['label' => 'Go', 'href' => '/x']]);
 tp_assert_contains('component-card__footer', $with, 'footer with button');

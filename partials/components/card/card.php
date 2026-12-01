@@ -11,6 +11,9 @@ $image_id = (int) $args->get('image_id', 0);
 $image_size = (string) $args->get('image_size', 'medium_large');
 $button = $args->get('button');
 $actions = $args->get('actions', []);
+ob_start();
+$args->component_children('after_title');
+$after_title = trim((string) ob_get_clean());
 $has_footer = is_array($button) || (is_array($actions) && $actions !== []);
 ?>
 <article<?php $args->the_attributes(); ?>>
@@ -38,9 +41,11 @@ $has_footer = is_array($button) || (is_array($actions) && $actions !== []);
         <?php endif; ?>
     </div>
 
-    <div class="component-card__content px-6 pb-6 empty:hidden">
-        <?php $args->component_children('after_title'); ?>
-    </div>
+    <?php if ($after_title !== '') : ?>
+        <div class="component-card__content px-6 pb-6">
+            <?php echo $after_title; ?>
+        </div>
+    <?php endif; ?>
 
     <?php if ($has_footer) : ?>
         <div class="component-card__footer flex items-center gap-2 p-6 pt-0">
