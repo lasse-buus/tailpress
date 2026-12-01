@@ -186,6 +186,7 @@
   const submenuItems = Array.from(document.querySelectorAll('.menu-item-has-children'));
   const desktopMedia = window.matchMedia('(min-width: 1024px)');
   let previousFocus = null;
+  let suppressFocusOpen = false;
 
   if (!siteMenu || !menuToggle || !menuClose) {
     return;
@@ -269,7 +270,10 @@
 
       if (expandedToggle) {
         setSubmenuState(expandedToggle, false);
+        // Returning focus to the toggle must not let focusin reopen it on desktop.
+        suppressFocusOpen = true;
         expandedToggle.focus();
+        suppressFocusOpen = false;
         return;
       }
 
@@ -304,8 +308,23 @@
   }
 
   function onResizeChange(event) {
-    if (event.matches) {
-      setMenuState(false);
+    if (!event.matches || !isMenuOpen()) {
+      return;
+    }
+
+    setMenuState(false);
+    previousFocus = null;
+
+    // The sheet header, close button and CTA are display:none at lg (and browsers may already
+    // have dropped focus to <body>); move focus to a visible nav link instead of losing it.
+    const active = document.activeElement;
+    const focusLost = !active || active === document.body;
+    const focusHidden = active instanceof HTMLElement && siteMenu.contains(active) && active.offsetParent === null;
+    if (focusLost || focusHidden) {
+      const firstLink = siteMenu.querySelector('.site-menu-list a[href]');
+      if (firstLink instanceof HTMLElement) {
+        firstLink.focus();
+      }
     }
   }
 
@@ -361,7 +380,7 @@
     });
 
     item.addEventListener('focusin', () => {
-      if (isDesktop()) {
+      if (isDesktop() && !suppressFocusOpen) {
         setSubmenuState(toggle, true);
       }
     });

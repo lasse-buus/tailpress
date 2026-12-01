@@ -48,7 +48,7 @@ if (!class_exists('TailPress_Nav_Walker')) {
         public function start_lvl(&$output, $depth = 0, $args = null): void
         {
             $submenu_id = 'submenu-' . ($this->submenu_parent_ids[$depth] ?? ('depth-' . $depth));
-            $output .= "\n<ul id=\"" . esc_attr($submenu_id) . "\" class=\"sub-menu\" hidden>\n";
+            $output .= "\n<ul id=\"" . esc_attr($submenu_id) . "\" class=\"sub-menu\">\n";
         }
     }
 }

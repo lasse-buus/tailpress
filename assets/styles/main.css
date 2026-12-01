@@ -389,8 +389,14 @@ html:not(.js) [data-carousel-controls] {
   display: none;
 }
 
-html:not(.js) .sub-menu[hidden] {
-  display: block !important;
+/* JS on: sub-menus collapse unless their toggle is expanded (JS also sets [hidden]).
+   JS off: nothing collapses them on mobile; desktop opens them on hover/focus-within. */
+html.js .site-menu-list .sub-menu {
+  display: none;
+}
+
+html.js .site-menu-list .submenu-toggle[aria-expanded="true"] + .sub-menu {
+  display: block;
 }
 
 @media (min-width: 1024px) {
@@ -518,31 +524,15 @@ html:not(.js) .sub-menu[hidden] {
     color: var(--accent-foreground);
   }
 
-  .site-menu-list > .menu-item-has-children:hover > .sub-menu,
-  .site-menu-list > .menu-item-has-children:focus-within > .sub-menu,
-  .site-menu-list .sub-menu .menu-item-has-children:hover > .sub-menu,
-  .site-menu-list .sub-menu .menu-item-has-children:focus-within > .sub-menu {
-    display: block;
-  }
-
-  .site-menu-list .sub-menu[hidden] {
+  html:not(.js) .site-menu-list .sub-menu {
     display: none;
   }
 
-  .site-menu-list > .menu-item-has-children:hover > .submenu-toggle .submenu-toggle-icon,
-  .site-menu-list > .menu-item-has-children:focus-within > .submenu-toggle .submenu-toggle-icon {
-    transform: translateY(2px) rotate(-135deg);
-  }
-
-  html:not(.js) .sub-menu[hidden] {
-    display: none !important;
-  }
-
-  html:not(.js) .site-menu-list > .menu-item-has-children:hover > .sub-menu[hidden],
-  html:not(.js) .site-menu-list > .menu-item-has-children:focus-within > .sub-menu[hidden],
-  html:not(.js) .site-menu-list .sub-menu .menu-item-has-children:hover > .sub-menu[hidden],
-  html:not(.js) .site-menu-list .sub-menu .menu-item-has-children:focus-within > .sub-menu[hidden] {
-    display: block !important;
+  html:not(.js) .site-menu-list > .menu-item-has-children:hover > .sub-menu,
+  html:not(.js) .site-menu-list > .menu-item-has-children:focus-within > .sub-menu,
+  html:not(.js) .site-menu-list .sub-menu .menu-item-has-children:hover > .sub-menu,
+  html:not(.js) .site-menu-list .sub-menu .menu-item-has-children:focus-within > .sub-menu {
+    display: block;
   }
 }
 
