@@ -36,6 +36,18 @@ return [
                 'items' => [
                     ['title' => 'What does it cost?', 'content' => '<p>Every project is priced to fit its size.</p>'],
                     ['title' => 'Where is the site hosted?', 'content' => '<p>We can host it for you or work with your own host.</p>'],
+                    ['title' => 'Can I change my mind later?', 'content' => '<p>Yes. We agree on small steps, so changes are easy.</p>'],
+                ],
+            ],
+        ],
+        [
+            'title' => 'With a list in an entry',
+            'args' => [
+                'type' => 'single',
+                'open' => 0,
+                'items' => [
+                    ['title' => 'What is included?', 'content' => '<p>Each project comes with:</p><ul><li>Design that fits your brand</li><li>A site you can edit yourself</li><li>Training and a short guide</li></ul>'],
+                    ['title' => 'What do I need to send?', 'content' => '<p>Your logo, a few photos and the main texts. We can help with the rest.</p>'],
                 ],
             ],
         ],

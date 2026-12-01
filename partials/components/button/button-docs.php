@@ -22,7 +22,10 @@ return [
     ],
     'examples' => [
         ['title' => 'Default', 'args' => ['label' => 'Get in touch', 'href' => '#']],
+        ['title' => 'Secondary', 'args' => ['label' => 'Our services', 'href' => '#', 'variant' => 'secondary']],
         ['title' => 'Outline', 'args' => ['label' => 'Learn more', 'href' => '#', 'variant' => 'outline']],
-        ['title' => 'Link', 'args' => ['label' => 'Read the details', 'href' => '#', 'variant' => 'link']],
+        ['title' => 'Destructive', 'args' => ['label' => 'Delete account', 'href' => '#', 'variant' => 'destructive']],
+        ['title' => 'Small', 'args' => ['label' => 'Sign up', 'href' => '#', 'size' => 'sm']],
+        ['title' => 'Large link opening in a new tab', 'args' => ['label' => 'Visit our blog', 'href' => 'https://example.com', 'size' => 'lg', 'target' => '_blank']],
     ],
 ];

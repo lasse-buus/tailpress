@@ -25,13 +25,32 @@ return [
     ],
     'examples' => [
         [
-            'title' => 'Image and button',
+            'title' => 'Image and outline button',
             'args' => [
                 'title' => 'Our latest project',
                 'description' => 'A short look at how we helped a local business grow online.',
-                'image_id' => '{{example_image}}',
+                'image_id' => '{{example_image:8}}',
                 'href' => '#',
-                'button' => ['label' => 'Read more'],
+                'button' => ['label' => 'Read more', 'variant' => 'outline'],
+            ],
+        ],
+        [
+            'title' => 'Without image',
+            'args' => [
+                'title' => 'Opening hours',
+                'description' => 'Monday to Friday, 9 to 17. We reply to every message within a day.',
+                'href' => '#',
+                'button' => ['label' => 'Contact us'],
+            ],
+        ],
+        [
+            'title' => 'With a long description',
+            'args' => [
+                'title' => 'From idea to launch',
+                'description' => 'We start with a short talk about your goals and your visitors. From there we plan the pages, design a look that fits your brand and build the site so you can keep it up to date yourself. After launch we stay close, with training, updates and quick help whenever you need it.',
+                'image_id' => '{{example_image:9}}',
+                'href' => '#',
+                'button' => ['label' => 'See how it works'],
             ],
         ],
     ],

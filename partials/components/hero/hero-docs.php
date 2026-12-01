@@ -23,7 +23,7 @@ return [
     ],
     'examples' => [
         [
-            'title' => 'Centered with two buttons',
+            'title' => 'Centered without image',
             'args' => [
                 'kicker' => 'New',
                 'title' => 'Websites that work for you',
@@ -31,17 +31,39 @@ return [
                 'align' => 'center',
                 'actions' => [
                     ['label' => 'Get started', 'href' => '#'],
+                ],
+            ],
+        ],
+        [
+            'title' => 'Left-aligned with image and two buttons',
+            'args' => [
+                'kicker' => 'Local web studio',
+                'title' => 'Built around your business',
+                'description' => 'A clear message next to a strong image.',
+                'image_id' => '{{example_image:2}}',
+                'actions' => [
+                    ['label' => 'Contact us', 'href' => '#'],
                     ['label' => 'See our work', 'href' => '#', 'variant' => 'outline'],
                 ],
             ],
         ],
         [
-            'title' => 'With image',
+            'title' => 'With background image',
             'args' => [
-                'title' => 'Built around your business',
-                'description' => 'A clear message next to a strong image.',
-                'image_id' => '{{example_image}}',
-                'actions' => [['label' => 'Contact us', 'href' => '#']],
+                'title' => 'Your story, well told',
+                'description' => 'A full-width image sets the mood behind the text.',
+                'background_image_id' => '{{example_image:3}}',
+                'actions' => [['label' => 'Read more', 'href' => '#']],
+            ],
+        ],
+        [
+            'title' => 'Centered with image',
+            'args' => [
+                'title' => 'Ready when you are',
+                'description' => 'Tell us about your project and we will take it from there.',
+                'align' => 'center',
+                'image_id' => '{{example_image:4}}',
+                'actions' => [['label' => 'Book a call', 'href' => '#']],
             ],
         ],
     ],

@@ -211,7 +211,7 @@ return [
     'args'        => [                           // arguments table
         ['name' => 'items', 'type' => 'array', 'default' => '[]', 'description' => '…'],
     ],
-    'examples'    => [                           // 1–3; first one is the hero preview
+    'examples'    => [                           // 1–6; first one is the hero preview
         ['title' => 'Default', 'args' => [ /* plain component() args */ ]],
     ],
 ];
@@ -254,10 +254,14 @@ password-protected or left out of menus as wanted.
 - Previews follow the site's light/dark toggle.
 
 **Example images.** Example args may use the placeholder string `'{{example_image}}'`
-for any image arg (builder's call, from the review). The page resolves it to the newest
-image attachment ID for the preview (0 if the library is empty → component renders
-without image), and the code view prints it as `get_post_thumbnail_id()` so the snippet
-runs on any site. No other placeholders.
+or `'{{example_image:N}}'` (N = 1-based integer, 1 = newest) for any image arg (builder's
+call, from the review). The page resolves it to the Nth newest image attachment ID for
+the preview (wrapping around if the library has fewer than N images; 0 if it is empty →
+component renders without image), so examples can show different photos.
+`'{{example_image}}'` equals `:1`. The image list is queried once per request. The code
+view prints any such placeholder as `get_post_thumbnail_id()` so the snippet runs on any
+site. Only an exact value is a placeholder: text that merely contains it, or a malformed
+N (`:0`, `:x`, `:-1`), stays a plain string. No other placeholders.
 
 **Docs file.** `docs/components.md` is shortened to: the runtime API, safety rules, the
 docs-file contract above, and a pointer to the Components page as the catalogue.

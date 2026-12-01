@@ -33,9 +33,14 @@ $background_image_id = component_image_id($args->get('background_image_id'));
 if ($background_image_id > 0) {
     $bg_url = wp_get_attachment_image_url($background_image_id, 'full');
     if (is_string($bg_url) && $bg_url !== '') {
-        $existing_style = trim((string) $args->get('style', ''));
-        $bg_style = 'background-image: url(' . esc_url_raw($bg_url) . ')';
-        $args->set('style', trim($existing_style . '; ' . $bg_style, '; '));
+        $existing_style = $args->get('style', []);
+        $bg_style = 'url(' . esc_url_raw($bg_url) . ')';
+        $args->add_default_class('bg-cover bg-center');
+        if (is_array($existing_style)) {
+            $args->set('style', ['background-image' => $bg_style] + $existing_style);
+        } else {
+            $args->set('style', trim(trim((string) $existing_style) . '; background-image: ' . $bg_style, '; '));
+        }
     }
 }
 

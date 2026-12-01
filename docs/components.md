@@ -31,15 +31,19 @@ return [
     'args'        => [                           // arguments table
         ['name' => 'items', 'type' => 'array', 'default' => '[]', 'description' => '…'],
     ],
-    'examples'    => [                           // 1–3; first one is the hero preview
+    'examples'    => [                           // 1–6; first one is the hero preview
         ['title' => 'Default', 'args' => [ /* plain component() args */ ]],
     ],
 ];
 ```
 
 Example `args` are plain data (arrays/scalars) so the code view can be generated from them.
-Use `'{{example_image}}'` for an image arg: the page resolves it to the newest image
-attachment and the code view prints `get_post_thumbnail_id()`.
+Use `'{{example_image}}'` or `'{{example_image:N}}'` for an image arg (N = 1, 2, 3 …,
+1 = newest). The page resolves it to the Nth newest image attachment (wrapping around if
+the library has fewer than N images, 0 if it is empty) so neighbouring examples can show
+different photos; the code view prints `get_post_thumbnail_id()`. `'{{example_image}}'`
+equals `:1`. Only an exact value counts: text that merely contains the placeholder, or a
+malformed N (`:0`, `:x`, `:-1`), stays a plain string.
 
 ## Catalogue
 See the Components page (Template: Components) for the catalogue of components, live

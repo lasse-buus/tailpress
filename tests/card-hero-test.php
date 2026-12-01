@@ -35,3 +35,9 @@ if ($img) {
     $hc = (string) component('hero', ['title' => 'H', 'kicker' => 'K', 'image_id' => $img, 'align' => 'center']);
     tp_assert_contains('component-hero__copy flex flex-col gap-4 items-center', $hc, 'hero center aligns copy with image');
 }
+if ($img) {
+    $hb = (string) component('hero', ['title' => 'H', 'background_image_id' => $img]);
+    tp_assert_contains('background-image: url(', $hb, 'hero background image sets inline style');
+    tp_assert_not_contains('Array', $hb, 'hero background style has no array noise');
+}
+if ($img) { tp_assert_contains('bg-cover', (string) component('hero', ['title' => 'H', 'background_image_id' => $img]), 'hero background covers'); }

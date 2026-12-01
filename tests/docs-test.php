@@ -51,7 +51,7 @@ foreach ($tp_registry as $slug => $entry) {
     }
 
     $count = count($entry['examples']);
-    tp_assert($count >= 1 && $count <= 3, "{$slug}: 1-3 examples");
+    tp_assert($count >= 1 && $count <= 6, "{$slug}: 1-6 examples");
     foreach ($entry['examples'] as $example) {
         tp_assert(trim((string) ($example['title'] ?? '')) !== '', "{$slug}: example title");
         tp_assert(is_array($example['args'] ?? null) && $tp_plain($example['args']), "{$slug}: example args are plain data");

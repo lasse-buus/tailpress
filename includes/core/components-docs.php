@@ -43,19 +43,66 @@ if (!function_exists('tailpress_components_registry')) {
     }
 }
 
-if (!function_exists('tailpress_components_example_image_id')) {
-    function tailpress_components_example_image_id(): int
+if (!function_exists('tailpress_components_example_image_ids')) {
+    /**
+     * Image attachment IDs, newest first. Queried once per request.
+     *
+     * @return int[]
+     */
+    function tailpress_components_example_image_ids(): array
     {
-        $ids = get_posts([
-            'post_type' => 'attachment',
-            'post_status' => 'inherit',
-            'post_mime_type' => 'image',
-            'posts_per_page' => 1,
-            'orderby' => 'date',
-            'order' => 'DESC',
-            'fields' => 'ids',
-        ]);
-        return $ids ? (int) $ids[0] : 0;
+        static $ids = null;
+        if ($ids === null) {
+            $ids = array_map('intval', get_posts([
+                'post_type' => 'attachment',
+                'post_status' => 'inherit',
+                'post_mime_type' => 'image',
+                'posts_per_page' => -1,
+                'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
+                'fields' => 'ids',
+                'no_found_rows' => true,
+            ]));
+        }
+        return $ids;
+    }
+}
+
+if (!function_exists('tailpress_components_example_image_pick')) {
+    /**
+     * The Nth (1-based) item of $ids, wrapping around; 0 when $ids is empty.
+     *
+     * @param int[] $ids
+     */
+    function tailpress_components_example_image_pick(array $ids, int $n): int
+    {
+        $ids = array_values($ids);
+        if ($ids === []) {
+            return 0;
+        }
+        $index = (max(1, $n) - 1) % count($ids);
+        return (int) $ids[$index];
+    }
+}
+
+if (!function_exists('tailpress_components_example_image_id')) {
+    /** The Nth newest image attachment ID (1 = newest), wrapping around; 0 if there are none. */
+    function tailpress_components_example_image_id(int $n = 1): int
+    {
+        return tailpress_components_example_image_pick(tailpress_components_example_image_ids(), $n);
+    }
+}
+
+if (!function_exists('tailpress_components_example_image_placeholder')) {
+    /**
+     * Parse an example image placeholder: '{{example_image}}' (= 1) or '{{example_image:N}}' (N >= 1).
+     * Returns N, or null when the value is not exactly a placeholder.
+     */
+    function tailpress_components_example_image_placeholder($value): ?int
+    {
+        if (is_string($value) && preg_match('/\A\{\{example_image(?::([1-9][0-9]*))?\}\}\z/', $value, $m)) {
+            return isset($m[1]) ? (int) $m[1] : 1;
+        }
+        return null;
     }
 }
 
@@ -65,8 +112,8 @@ if (!function_exists('tailpress_components_resolve_example')) {
         foreach ($args as $key => $value) {
             if (is_array($value)) {
                 $args[$key] = tailpress_components_resolve_example($value);
-            } elseif ($value === '{{example_image}}') {
-                $args[$key] = tailpress_components_example_image_id();
+            } elseif (($n = tailpress_components_example_image_placeholder($value)) !== null) {
+                $args[$key] = tailpress_components_example_image_id($n);
             }
         }
         return $args;
@@ -79,7 +126,7 @@ if (!function_exists('tailpress_components_export_value')) {
         if (is_array($value)) {
             return tailpress_components_export($value, $depth);
         }
-        if ($value === '{{example_image}}') {
+        if (tailpress_components_example_image_placeholder($value) !== null) {
             return 'get_post_thumbnail_id()';
         }
         if (is_string($value)) {
