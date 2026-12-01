@@ -121,3 +121,22 @@ if (!function_exists('tailpress_components_code')) {
         return "<?php echo component('{$slug}', " . tailpress_components_export($args) . '); ?>';
     }
 }
+
+if (!function_exists('tailpress_components_page_view')) {
+    /**
+     * Render the Components page body (overview, or one component's detail).
+     * Unknown or malformed slugs fall back to the overview.
+     */
+    function tailpress_components_page_view(?string $slug): string
+    {
+        $registry = tailpress_components_registry();
+        $slug = $slug === null ? '' : sanitize_key($slug);
+        $current = isset($registry[$slug]) ? $slug : null;
+        $entry = $current !== null ? $registry[$current] : null;
+        $page_url = get_permalink() ?: home_url('/');
+
+        ob_start();
+        include get_template_directory() . '/partials/components-page/' . ($entry ? 'detail' : 'overview') . '.php';
+        return (string) ob_get_clean();
+    }
+}

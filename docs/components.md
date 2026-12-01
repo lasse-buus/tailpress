@@ -20,101 +20,31 @@ Wraps trusted/sanitized HTML content as a component view.
 - Attributes: escaped and validated in runtime.
 - Rich content: sanitized with `wp_kses_post()`.
 
-## Components
+## Docs file contract
+Each documented component has `partials/components/<name>/<name>-docs.php` returning:
 
-### `button`
-Arguments:
-- `label` string
-- `href` string|null
-- `target` string|null
-- `rel` string|null
-- `variant` string (`primary`, `secondary`, `ghost`)
-- `size` string (`sm`, `md`, `lg`)
-- `acf_link` array (ACF link field)
-- `class` string|array
-
-Example:
 ```php
-<?php echo component('button', [
-    'label' => 'Read more',
-    'href' => get_permalink(),
-    'variant' => 'primary',
-]); ?>
-```
-
-### `card`
-Arguments:
-- `post` int|WP_Post (optional defaults)
-- `title` string
-- `description` string
-- `image_id` int
-- `image` int|array (ACF image)
-- `image_size` string
-- `href` string
-- `acf_link` array
-- `button` array (button args)
-- `before_title` array (children)
-- `after_title` array (children)
-- `actions` array (children)
-- `class` string|array
-
-Example:
-```php
-<?php echo component('card', [
-    'post' => get_post(),
-    'before_title' => [component_html('<p class="date">Upcoming</p>')],
-    'button' => [
-        'label' => 'Read more',
+return [
+    'title'       => 'Accordion',
+    'description' => 'A vertically stacked set of collapsible sections.',
+    'block'       => 'acf/accordion',          // or null if component-only
+    'args'        => [                           // arguments table
+        ['name' => 'items', 'type' => 'array', 'default' => '[]', 'description' => '…'],
     ],
-]); ?>
-```
-
-### `hero`
-Arguments:
-- `kicker` string
-- `title` string
-- `title_level` int
-- `description` string (supports rich content)
-- `background_image_id` int|array
-- `image_id` int|array
-- `image` int|array
-- `image_size` string
-- `align` string (`left`, `center`)
-- `actions` array (button configs or ComponentView)
-- `class` string|array
-
-Example:
-```php
-<?php echo component('hero', [
-    'kicker' => get_field('kicker'),
-    'title' => get_field('title'),
-    'description' => get_field('description'),
-    'actions' => [
-        ['acf_link' => get_field('cta_link')],
+    'examples'    => [                           // 1–3; first one is the hero preview
+        ['title' => 'Default', 'args' => [ /* plain component() args */ ]],
     ],
-]); ?>
+];
 ```
 
-### `content`
-Arguments:
-- `title` string
-- `title_level` int
-- `intro` string
-- `content` string (WYSIWYG/HTML sanitized)
-- `actions` array (button configs or ComponentView)
-- `class` string|array
+Example `args` are plain data (arrays/scalars) so the code view can be generated from them.
+Use `'{{example_image}}'` for an image arg: the page resolves it to the newest image
+attachment and the code view prints `get_post_thumbnail_id()`.
 
-Example:
-```php
-<?php echo component('content', [
-    'title' => get_field('title'),
-    'intro' => get_field('intro'),
-    'content' => get_field('content'),
-    'actions' => [
-        ['label' => 'Contact us', 'href' => '/contact'],
-    ],
-]); ?>
-```
+## Catalogue
+See the Components page (Template: Components) for the catalogue of components, live
+previews, copyable code and argument tables. Create a page, assign the "Components"
+template; `?component=<slug>` shows one component.
 
 ## Creating New Components
 1. Create folder: `partials/components/{name}`.

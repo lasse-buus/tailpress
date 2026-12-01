@@ -113,6 +113,71 @@
 
   document.querySelectorAll('[data-carousel]').forEach(initCarousel);
 
+  function initTabs(root) {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+    if (tabs.length < 2 || panels.some((panel) => !panel)) {
+      return;
+    }
+
+    function select(index, focus) {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+
+      if (focus) {
+        tabs[index].focus();
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index, false));
+      tab.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+          return;
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          select((index + 1) % tabs.length, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          select((index - 1 + tabs.length) % tabs.length, true);
+        }
+      });
+    });
+
+    const initial = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    select(initial < 0 ? 0 : initial, false);
+  }
+
+  document.querySelectorAll('[data-tabs]').forEach(initTabs);
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    const idleLabel = button.textContent;
+    const copiedLabel = button.getAttribute('data-copied-label') || 'Copied';
+    let timer = 0;
+
+    button.addEventListener('click', () => {
+      const pre = document.getElementById(button.getAttribute('data-copy-target'));
+      if (!pre || !navigator.clipboard) {
+        return;
+      }
+
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        button.textContent = copiedLabel;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.textContent = idleLabel;
+        }, 2000);
+      }).catch(() => {});
+    });
+  });
+
   const siteMenu = document.getElementById('site-menu');
   const menuToggle = document.querySelector('.menu-toggle');
   const menuClose = document.querySelector('.menu-close');

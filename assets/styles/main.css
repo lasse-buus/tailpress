@@ -560,3 +560,8 @@ html:not(.js) .sub-menu[hidden] {
     transition: none;
   }
 }
+
+/* Copy needs JS; hide the button when it is not available. */
+html:where(:not(.js)) [data-copy] {
+  display: none;
+}
