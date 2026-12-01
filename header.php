@@ -20,11 +20,11 @@ $theme_moon_icon = tailpress_get_theme_asset('assets/images/icon-moon.svg');
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class('min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100'); ?>>
+<body <?php body_class('min-h-screen flex flex-col bg-background text-foreground'); ?>>
 	<?php wp_body_open(); ?>
-	<header class="site-header border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+	<header class="site-header border-b border-border bg-background/90 backdrop-blur">
 		<div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-			<a href="<?php echo esc_url(home_url('/')); ?>" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+			<a href="<?php echo esc_url(home_url('/')); ?>" class="text-lg font-semibold text-foreground">
 				<?php bloginfo('name'); ?>
 			</a>
 			<div class="flex items-center gap-3">
@@ -35,7 +35,7 @@ $theme_moon_icon = tailpress_get_theme_asset('assets/images/icon-moon.svg');
 				<nav id="site-menu" class="site-menu-overlay" aria-label="<?php esc_attr_e('Primary navigation', 'tailpress'); ?>" data-menu-open="false">
 					<div class="site-menu-panel h-screen">
 						<div class="site-menu-header lg:hidden">
-							<a href="<?php echo esc_url(home_url('/')); ?>" class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+							<a href="<?php echo esc_url(home_url('/')); ?>" class="text-lg font-semibold text-foreground">
 								<?php bloginfo('name'); ?>
 							</a>
 							<button type="button" class="menu-close" aria-controls="site-menu" aria-expanded="false">

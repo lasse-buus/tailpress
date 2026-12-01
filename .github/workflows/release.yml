@@ -37,6 +37,7 @@ jobs:
             --exclude='gulpfile.js' \
             --exclude='postcss.config.js' \
             --exclude='docs' \
+            --exclude='tests' \
             --exclude='tailpress.zip' \
             ./ /tmp/tailpress-pkg/tailpress/
           (cd /tmp/tailpress-pkg && zip -qr "$OLDPWD/tailpress.zip" tailpress)

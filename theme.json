@@ -10,26 +10,14 @@
     "color": {
       "defaultPalette": false,
       "palette": [
-        {
-          "slug": "primary",
-          "name": "Primary",
-          "color": "#0f172a"
-        },
-        {
-          "slug": "accent",
-          "name": "Accent",
-          "color": "#2563eb"
-        },
-        {
-          "slug": "muted",
-          "name": "Muted",
-          "color": "#64748b"
-        },
-        {
-          "slug": "surface",
-          "name": "Surface",
-          "color": "#f8fafc"
-        }
+        {"slug": "primary", "name": "Primary", "color": "var(--primary)"},
+        {"slug": "accent", "name": "Accent", "color": "var(--primary)"},
+        {"slug": "muted", "name": "Muted", "color": "var(--muted-foreground)"},
+        {"slug": "surface", "name": "Surface", "color": "var(--primary-foreground)"},
+        {"slug": "background", "name": "Background", "color": "var(--background)"},
+        {"slug": "foreground", "name": "Foreground", "color": "var(--foreground)"},
+        {"slug": "border", "name": "Border", "color": "var(--border)"},
+        {"slug": "destructive", "name": "Destructive", "color": "var(--destructive)"}
       ]
     },
     "spacing": {
