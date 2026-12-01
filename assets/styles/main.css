@@ -518,3 +518,41 @@ html:not(.js) .sub-menu[hidden] {
 .footer-copy {
   margin-top: 1.75rem;
 }
+
+/* Accordion */
+.component-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.component-accordion__chevron {
+  transition: transform 200ms ease;
+}
+
+.component-accordion__item[open] > .component-accordion__trigger .component-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .component-accordion__item {
+    interpolate-size: allow-keywords;
+  }
+
+  .component-accordion__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 200ms ease,
+      content-visibility 200ms allow-discrete;
+  }
+
+  .component-accordion__item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .component-accordion__chevron,
+  .component-accordion__item::details-content {
+    transition: none;
+  }
+}
