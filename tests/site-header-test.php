@@ -7,6 +7,12 @@ $render = static function (): string {
 };
 $temp_att = 0;
 
+$head_src = (string) file_get_contents(get_template_directory() . '/header.php');
+tp_assert(
+    strpos($head_src, "classList.add('js')") !== false && strpos($head_src, "classList.add('js')") < strpos($head_src, 'wp_head()'),
+    'js class is set inline in <head> before styles apply (no menu flash)'
+);
+
 try {
     update_field('logo', '', 'option');
     update_field('header_cta', '', 'option');
