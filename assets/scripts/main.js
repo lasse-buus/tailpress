@@ -53,6 +53,62 @@
     });
   }
 
+  function initCarousel(root) {
+    const track = root.querySelector('[data-carousel-track]');
+    const prev = root.querySelector('[data-carousel-prev]');
+    const next = root.querySelector('[data-carousel-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+
+    if (!track || !prev || !next) {
+      return;
+    }
+
+    function update() {
+      frame = 0;
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    }
+
+    function requestUpdate() {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    }
+
+    function go(direction) {
+      const slide = track.firstElementChild;
+      if (!slide) {
+        return;
+      }
+
+      const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({
+        left: direction * (slide.offsetWidth + gap),
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      });
+    }
+
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(1);
+      }
+    });
+
+    update();
+  }
+
+  document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
   const siteMenu = document.getElementById('site-menu');
   const menuToggle = document.querySelector('.menu-toggle');
   const menuClose = document.querySelector('.menu-close');

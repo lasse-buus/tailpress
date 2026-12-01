@@ -317,6 +317,10 @@ html:not(.js) .submenu-toggle {
   display: none;
 }
 
+html:not(.js) [data-carousel-controls] {
+  display: none;
+}
+
 html:not(.js) .sub-menu[hidden] {
   display: block !important;
 }

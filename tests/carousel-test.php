@@ -1,0 +1,31 @@
+<?php
+$cards = [['title' => 'A'], ['title' => 'B'], ['title' => 'C']];
+$h = (string) component('carousel', ['items' => $cards, 'label' => 'Team']);
+tp_assert_contains('aria-roledescription="carousel"', $h, 'root roledescription');
+tp_assert_contains('data-carousel', $h, 'root hook');
+tp_assert_contains('aria-label="Team"', $h, 'region labelled');
+tp_assert_contains('data-carousel-track', $h, 'track hook');
+tp_assert(preg_match_all('/role="group"[^>]*aria-roledescription="slide"/', $h) === 3, 'three slides');
+foreach ([1, 2, 3] as $n) {
+    tp_assert_contains('aria-label="' . $n . ' of 3"', $h, "slide $n label");
+}
+tp_assert_contains('data-carousel-prev', $h, 'prev present');
+tp_assert_contains('data-carousel-next', $h, 'next present');
+tp_assert_contains('aria-label="Previous slide"', $h, 'prev label');
+tp_assert_contains('aria-label="Next slide"', $h, 'next label');
+tp_assert_contains('tabindex="0"', $h, 'track focusable');
+tp_assert_contains('component-card', $h, 'array items rendered as cards');
+tp_assert_not_contains('lg:basis-1/3', $h, 'default one per view');
+tp_assert_contains('basis-full', $h, 'basis-full');
+$h3 = (string) component('carousel', ['items' => $cards, 'per_view' => 3]);
+tp_assert_contains('lg:basis-1/3', $h3, 'per_view 3');
+tp_assert_contains('md:basis-1/2', $h3, 'per_view 3 has md');
+tp_assert_not_contains('lg:basis-1/3', (string) component('carousel', ['items' => $cards, 'per_view' => 2]), 'per_view 2 no lg');
+foreach ([7, 'abc', 0] as $pv) {
+    $x = (string) component('carousel', ['items' => $cards, 'per_view' => $pv]);
+    tp_assert(strpos($x, 'basis-1/') === false && strpos($x, 'md:basis') === false, 'unknown per_view falls back: ' . json_encode($pv));
+}
+$v = (string) component('carousel', ['items' => [component_html('<p>xyzzy</p>')]]);
+tp_assert_contains('<p>xyzzy</p>', $v, 'ComponentView rendered as-is');
+tp_assert_not_contains('data-carousel-prev', $v, 'single item no controls');
+tp_assert(trim((string) component('carousel', ['items' => []])) === '', 'no items renders nothing');
