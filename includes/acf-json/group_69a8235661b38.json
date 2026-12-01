@@ -47,6 +47,23 @@
             "preview_size": "medium"
         },
         {
+            "key": "field_tp_header_cta",
+            "label": "Header button",
+            "name": "header_cta",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_69a826f95decc",
             "label": "Address",
             "name": "address",
@@ -200,5 +217,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1772628062
+    "modified": 1796083200
 }
