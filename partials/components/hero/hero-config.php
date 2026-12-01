@@ -30,19 +30,27 @@ if ($hero_image_id > 0) {
 }
 
 $background_image_id = component_image_id($args->get('background_image_id'));
+$has_background = false;
 if ($background_image_id > 0) {
     $bg_url = wp_get_attachment_image_url($background_image_id, 'full');
     if (is_string($bg_url) && $bg_url !== '') {
-        $existing_style = $args->get('style', []);
-        $bg_style = 'url(' . esc_url_raw($bg_url) . ')';
-        $args->add_default_class('bg-cover bg-center');
-        if (is_array($existing_style)) {
-            $args->set('style', ['background-image' => $bg_style] + $existing_style);
-        } else {
-            $args->set('style', trim(trim((string) $existing_style) . '; background-image: ' . $bg_style, '; '));
+        // Keep the URL inside a quoted url("…"): encode characters that could break out of it.
+        $bg_url = esc_url_raw(strtr(trim($bg_url), ['"' => '%22', '\\' => '%5C', '(' => '%28', ')' => '%29', "'" => '%27', ' ' => '%20', "\t" => '%09', "\n" => '%0A', "\r" => '%0D']));
+        if ($bg_url !== '') {
+            $has_background = true;
+            $existing_style = $args->get('style', []);
+            $bg_style = 'url("' . $bg_url . '")';
+            $args->add_default_class('bg-cover bg-center');
+            if (is_array($existing_style)) {
+                $args->set('style', ['background-image' => $bg_style] + $existing_style);
+            } else {
+                $args->set('style', trim(trim((string) $existing_style) . '; background-image: ' . $bg_style, '; '));
+            }
         }
     }
 }
+$args->set('has_background', $has_background);
+$args->mark_as_option('has_background');
 
 $args->add_default_class([
     'component-hero',

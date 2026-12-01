@@ -49,3 +49,26 @@ if ($img) {
     tp_assert_not_contains('backdrop-blur', (string) component('hero', ['title' => 'H', 'image_id' => $img]), 'no panel without background image');
     tp_assert_not_contains('backdrop-blur', (string) component('hero', ['title' => 'H']), 'no panel on plain hero');
 }
+if ($img) {
+    $tp_filter_fn = static fn($image) => ['https://cdn.test/a b.jpg) ; color:red;"\'\\', 10, 10, false];
+    add_filter('wp_get_attachment_image_src', $tp_filter_fn);
+    try {
+        $hx = (string) component('hero', ['title' => 'H', 'background_image_id' => $img]);
+        tp_assert(preg_match('/style="([^"]*)"/', $hx, $m) === 1, 'hero style attr present');
+        $style = html_entity_decode($m[1] ?? '');
+        tp_assert(preg_match('/^background-image: url\("[^"\s()\'\\\\]*"\)$/', $style) === 1, 'hostile bg url stays inside quoted url(): ' . $style);
+        tp_assert_contains('backdrop-blur', $hx, 'panel shown when bg url valid');
+    } finally {
+        remove_filter('wp_get_attachment_image_src', $tp_filter_fn);
+    }
+    $tp_empty_fn = static fn($image) => ['', 10, 10, false];
+    add_filter('wp_get_attachment_image_src', $tp_empty_fn);
+    try {
+        $he = (string) component('hero', ['title' => 'H', 'background_image_id' => $img]);
+        tp_assert_not_contains('backdrop-blur', $he, 'no panel when bg url empty');
+        tp_assert_not_contains('background-image', $he, 'no bg style when bg url empty');
+        tp_assert_not_contains('bg-cover', $he, 'no bg-cover when bg url empty');
+    } finally {
+        remove_filter('wp_get_attachment_image_src', $tp_empty_fn);
+    }
+}
