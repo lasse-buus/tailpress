@@ -30,3 +30,6 @@ $v = (string) component('carousel', ['items' => [component_html('<p>xyzzy</p>')]
 tp_assert_contains('<p>xyzzy</p>', $v, 'ComponentView rendered as-is');
 tp_assert_not_contains('data-carousel-prev', $v, 'single item no controls');
 tp_assert(trim((string) component('carousel', ['items' => []])) === '', 'no items renders nothing');
+tp_assert_contains('[&amp;&gt;*]:h-full', $h, 'slide children fill height');
+tp_assert_contains('component-carousel__slide', $h, 'slide hook kept');
+tp_assert_contains('\[\&\>\*\]\:h-full', file_get_contents(get_template_directory() . '/dist/styles/main.min.css'), 'h-full child variant in built css');

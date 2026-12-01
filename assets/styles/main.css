@@ -445,12 +445,35 @@ html:not(.js) .sub-menu[hidden] {
   }
 }
 
-.prose a:not(.component-button) {
-  color: var(--primary);
-}
+@layer base {
+  .prose a {
+    color: var(--primary);
+  }
 
-.prose a:not(.component-button):hover {
-  color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  .prose a:hover {
+    color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  }
+
+  .prose > * + * {
+    margin-top: 1em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.5em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.25em;
+  }
 }
 
 .site-footer {
@@ -563,5 +586,10 @@ html:not(.js) .sub-menu[hidden] {
 
 /* Copy needs JS; hide the button when it is not available. */
 html:where(:not(.js)) [data-copy] {
+  display: none;
+}
+
+/* Tabs need JS; without it both panels show, so hide the tablist. */
+html:where(:not(.js)) [data-tabs] [role="tablist"] {
   display: none;
 }

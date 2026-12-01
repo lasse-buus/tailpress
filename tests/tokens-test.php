@@ -16,3 +16,24 @@ $hardcoded = '/\b(slate|gray|zinc|neutral)-\d{2,3}\b|!text-|(?<!&)#[0-9a-fA-F]{3
 foreach (['header.php', 'footer.php', '404.php', 'index.php', 'templates/block-preview.php'] as $file) {
     tp_assert(!preg_match($hardcoded, file_get_contents(get_template_directory() . "/{$file}")), "{$file} has no hardcoded colours");
 }
+$pos = strpos($css, '.prose a');
+$depth = 0;
+$stack = [];
+$in_base = false;
+for ($i = 0, $n = strlen($css); $i < $pos; $i++) {
+    if ($css[$i] === '{') {
+        $stack[] = substr($css, max(0, $i - 12), 12);
+        $depth++;
+    } elseif ($css[$i] === '}') {
+        array_pop($stack);
+        $depth--;
+    }
+}
+foreach ($stack as $head) {
+    if (strpos($head, '@layer base') !== false) {
+        $in_base = true;
+    }
+}
+tp_assert($pos !== false && $in_base, '.prose a rule sits inside @layer base');
+tp_assert_not_contains(':not(.component-button)', $css, 'prose link workaround removed');
+tp_assert_contains('.prose ul', $css, 'prose list rules built');

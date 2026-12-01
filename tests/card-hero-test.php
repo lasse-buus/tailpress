@@ -31,3 +31,7 @@ $root = get_template_directory();
 foreach (array_merge(glob("$root/partials/components/{card,hero,content}/*.php", GLOB_BRACE), glob("$root/blocks/example/*.php")) as $f) {
     tp_assert(!preg_match($re, file_get_contents($f)), basename($f) . ' has no hardcoded colours');
 }
+if ($img) {
+    $hc = (string) component('hero', ['title' => 'H', 'kicker' => 'K', 'image_id' => $img, 'align' => 'center']);
+    tp_assert_contains('component-hero__copy flex flex-col gap-4 items-center', $hc, 'hero center aligns copy with image');
+}

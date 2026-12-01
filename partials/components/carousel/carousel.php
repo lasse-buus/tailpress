@@ -24,7 +24,7 @@ if ($label === '') {
     $label = __('Carousel', 'tailpress');
 }
 
-$slide_class = 'component-carousel__slide shrink-0 snap-start basis-full'
+$slide_class = 'component-carousel__slide shrink-0 snap-start basis-full [&>*]:h-full'
     . ($per_view >= 2 ? ' md:basis-[calc((100%-1rem)/2)]' : '')
     . ($per_view >= 3 ? ' lg:basis-[calc((100%-2rem)/3)]' : '');
 $control_class = 'component-carousel__control inline-flex size-8 items-center justify-center rounded-full border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50';

@@ -20,7 +20,7 @@ $align = (string) $args->get('align', 'left');
 $inner_class = $image_id > 0
     ? 'component-hero__inner grid items-center gap-10 lg:grid-cols-2'
     : 'component-hero__inner';
-$copy_class = 'component-hero__copy flex flex-col gap-4' . ($align === 'center' && $image_id === 0 ? ' items-center' : '');
+$copy_class = 'component-hero__copy flex flex-col gap-4' . ($align === 'center' ? ' items-center' : '');
 ?>
 <section<?php $args->the_attributes(); ?>>
     <div class="<?php echo esc_attr($inner_class); ?>">
