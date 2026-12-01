@@ -181,6 +181,7 @@
   const siteMenu = document.getElementById('site-menu');
   const menuToggle = document.querySelector('.menu-toggle');
   const menuClose = document.querySelector('.menu-close');
+  const menuBackdrop = document.querySelector('[data-menu-backdrop]');
   const submenuToggles = Array.from(document.querySelectorAll('.submenu-toggle'));
   const submenuItems = Array.from(document.querySelectorAll('.menu-item-has-children'));
   const desktopMedia = window.matchMedia('(min-width: 1024px)');
@@ -220,6 +221,18 @@
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuClose.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.classList.toggle('menu-open', open);
+
+    if (menuBackdrop) {
+      menuBackdrop.hidden = !(open && !isDesktop());
+    }
+
+    if (open && !isDesktop()) {
+      siteMenu.setAttribute('role', 'dialog');
+      siteMenu.setAttribute('aria-modal', 'true');
+    } else {
+      siteMenu.removeAttribute('role');
+      siteMenu.removeAttribute('aria-modal');
+    }
 
     if (!open) {
       closeAllSubmenus();
@@ -306,6 +319,10 @@
   });
 
   menuClose.addEventListener('click', () => closeMenu());
+
+  if (menuBackdrop) {
+    menuBackdrop.addEventListener('click', () => closeMenu());
+  }
 
   submenuToggles.forEach((toggle) => {
     toggle.addEventListener('click', (event) => {
