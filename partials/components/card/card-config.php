@@ -77,4 +77,7 @@ if (is_array($button)) {
     $args->set('button', $button);
 }
 
-$args->add_default_class('component-card');
+$args->add_default_class([
+    'component-card',
+    'flex flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm',
+]);

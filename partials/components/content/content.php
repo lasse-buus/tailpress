@@ -15,15 +15,15 @@ $actions = $args->get('actions', []);
 ?>
 <section<?php $args->the_attributes(); ?>>
     <?php if ($title !== '') : ?>
-        <<?php echo esc_html($heading_tag); ?> class="component-content__title"><?php echo esc_html($title); ?></<?php echo esc_html($heading_tag); ?>>
+        <<?php echo esc_html($heading_tag); ?> class="component-content__title text-2xl font-semibold tracking-tight"><?php echo esc_html($title); ?></<?php echo esc_html($heading_tag); ?>>
     <?php endif; ?>
 
     <?php if ($intro !== '') : ?>
-        <p class="component-content__intro"><?php echo esc_html($intro); ?></p>
+        <p class="component-content__intro mt-2 text-muted-foreground"><?php echo esc_html($intro); ?></p>
     <?php endif; ?>
 
     <?php if ($content !== '') : ?>
-        <div class="component-content__body"><?php echo wp_kses_post($content); ?></div>
+        <div class="component-content__body prose mt-4 max-w-none text-foreground"><?php echo wp_kses_post($content); ?></div>
     <?php endif; ?>
 
     <?php if (is_array($actions) && $actions !== []) : ?>

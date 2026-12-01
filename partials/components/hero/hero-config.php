@@ -42,4 +42,6 @@ if ($background_image_id > 0) {
 $args->add_default_class([
     'component-hero',
     'component-hero--align-' . sanitize_html_class((string) $args->get('align')),
+    'py-12 lg:py-20 text-foreground',
+    (string) $args->get('align') === 'center' ? 'text-center' : 'text-left',
 ]);

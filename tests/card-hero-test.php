@@ -1,0 +1,32 @@
+<?php
+$card = (string) component('card', ['title' => 'T', 'description' => 'D']);
+tp_assert_contains('rounded-xl border bg-card text-card-foreground shadow-sm', $card, 'card root shadcn classes');
+tp_assert_contains('component-card__header', $card, 'card header');
+tp_assert_contains('component-card__content', $card, 'card content');
+tp_assert_not_contains('component-card__footer', $card, 'no footer without actions');
+$with = (string) component('card', ['title' => 'T', 'button' => ['label' => 'Go', 'href' => '/x']]);
+tp_assert_contains('component-card__footer', $with, 'footer with button');
+tp_assert_contains('component-button', $with, 'footer renders button');
+$ids = get_posts(['numberposts' => 1, 'fields' => 'ids', 'post_status' => 'publish']);
+if ($ids) {
+    $pc = (string) component('card', ['post' => $ids[0]]);
+    tp_assert_contains(esc_url(get_permalink($ids[0])), $pc, 'post card permalink');
+    tp_assert_contains(esc_html(get_the_title($ids[0])), $pc, 'post card title');
+}
+
+$hero = (string) component('hero', ['kicker' => 'K', 'title' => 'H', 'align' => 'center']);
+tp_assert(preg_match('/component-hero__kicker[^"]*rounded-full/', $hero) === 1, 'kicker pill');
+tp_assert_contains('text-center', $hero, 'center align');
+tp_assert_not_contains('lg:grid-cols-2', $hero, 'no grid without image');
+$img = (int) (get_posts(['post_type' => 'attachment', 'numberposts' => 1, 'fields' => 'ids'])[0] ?? 0);
+if ($img) {
+    tp_assert_contains('lg:grid-cols-2', (string) component('hero', ['title' => 'H', 'image_id' => $img]), 'image grid');
+}
+$act = (string) component('hero', ['title' => 'H', 'actions' => [['label' => 'A', 'href' => '#'], ['label' => 'B', 'href' => '#', 'variant' => 'secondary']]]);
+tp_assert(substr_count($act, 'component-button--') >= 2 && preg_match_all('/<a [^>]*component-button /', $act) === 2, 'hero two buttons');
+
+$re = '/\b(slate|gray|zinc|neutral)-\d{2,3}\b|!text-|text-white|(?<!&)#[0-9a-fA-F]{3,6}\b/';
+$root = get_template_directory();
+foreach (array_merge(glob("$root/partials/components/{card,hero,content}/*.php", GLOB_BRACE), glob("$root/blocks/example/*.php")) as $f) {
+    tp_assert(!preg_match($re, file_get_contents($f)), basename($f) . ' has no hardcoded colours');
+}

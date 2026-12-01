@@ -15,22 +15,30 @@ $image_id = (int) $args->get('image_id', 0);
 $image_size = (string) $args->get('image_size', 'full');
 $actions = $args->get('actions', []);
 ?>
+<?php
+$align = (string) $args->get('align', 'left');
+$inner_class = $image_id > 0
+    ? 'component-hero__inner grid items-center gap-10 lg:grid-cols-2'
+    : 'component-hero__inner';
+$copy_class = 'component-hero__copy flex flex-col gap-4' . ($align === 'center' && $image_id === 0 ? ' items-center' : '');
+?>
 <section<?php $args->the_attributes(); ?>>
-    <div class="component-hero__inner">
+    <div class="<?php echo esc_attr($inner_class); ?>">
+        <div class="<?php echo esc_attr($copy_class); ?>">
         <?php if ($kicker !== '') : ?>
-            <p class="component-hero__kicker"><?php echo esc_html($kicker); ?></p>
+            <p class="component-hero__kicker m-0 inline-flex w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"><?php echo esc_html($kicker); ?></p>
         <?php endif; ?>
 
         <?php if ($title !== '') : ?>
-            <<?php echo esc_html($heading_tag); ?> class="component-hero__title"><?php echo esc_html($title); ?></<?php echo esc_html($heading_tag); ?>>
+            <<?php echo esc_html($heading_tag); ?> class="component-hero__title m-0 text-4xl font-bold tracking-tight lg:text-5xl"><?php echo esc_html($title); ?></<?php echo esc_html($heading_tag); ?>>
         <?php endif; ?>
 
         <?php if ($description !== '') : ?>
-            <div class="component-hero__description"><?php echo wp_kses_post($description); ?></div>
+            <div class="component-hero__description prose text-lg text-muted-foreground"><?php echo wp_kses_post($description); ?></div>
         <?php endif; ?>
 
         <?php if (is_array($actions) && $actions !== []) : ?>
-            <div class="component-hero__actions inline-flex gap-2 mt-2">
+            <div class="component-hero__actions flex flex-wrap gap-2 mt-2">
                 <?php foreach ($actions as $action) : ?>
                     <?php
                     if ($action instanceof ComponentView) {
@@ -45,10 +53,11 @@ $actions = $args->get('actions', []);
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+        </div>
 
         <?php if ($image_id > 0) : ?>
-            <figure class="component-hero__media">
-                <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy']); ?>
+            <figure class="component-hero__media m-0">
+                <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy', 'class' => 'rounded-xl border']); ?>
             </figure>
         <?php endif; ?>
     </div>
