@@ -20,6 +20,15 @@ jobs:
           node-version: lts/*
           cache: npm
 
+      - name: Tag matches theme version
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^Version:[[:space:]]*//p' style.css | tr -d '\r')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match style.css Version $version. Sites compare these to offer updates."
+            exit 1
+          fi
+
       - run: npm ci
 
       - run: npm run build
