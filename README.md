@@ -18,6 +18,8 @@ npm test        # runs tests/*-test.php through WP-CLI (needs a running site)
 npm test -- updater   # a single test file
 ```
 
+`assets/scripts/main.js` is bundled with esbuild, so it can import npm packages (the carousel uses [Splide](https://splidejs.com)).
+
 `dist/` is build output and is not committed. Releases include it.
 
 ## Structure

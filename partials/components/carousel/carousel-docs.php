@@ -7,7 +7,7 @@
 
 return [
     'title' => 'Carousel',
-    'description' => 'A row of cards that visitors can scroll through, with previous and next buttons.',
+    'description' => 'A row of cards that visitors can swipe, drag or step through with the previous and next buttons. Built on Splide.',
     'block' => 'acf/carousel',
     'args' => [
         ['name' => 'items', 'type' => 'array', 'default' => '[]', 'description' => 'The slides. Each takes the same options as the Card component.'],

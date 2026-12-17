@@ -14,5 +14,6 @@ $args->mark_as_option('label');
 
 $args->add_default_class([
     'component-carousel',
+    'splide',
     'relative',
 ]);

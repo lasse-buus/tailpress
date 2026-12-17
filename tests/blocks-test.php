@@ -53,7 +53,7 @@ tp_assert_contains('A1', $out, 'accordion item content');
 tp_assert_not_contains('name="tp-accordion', $out, 'accordion type multiple passed (no group name)');
 $out = $render('carousel', $samples['carousel']['data']);
 tp_assert_contains('S1', $out, 'carousel slide title');
-tp_assert_contains('md:basis-', $out, 'carousel per_view 2 passed');
+tp_assert_contains('component-carousel--per-view-2', $out, 'carousel per_view 2 passed');
 tp_assert_contains('component-card', $out, 'carousel slides render cards');
 tp_assert_contains('component-hero--align-center', $render('hero', $samples['hero']['data']), 'hero align passed');
 $out = $render('card', $samples['card']['data']);

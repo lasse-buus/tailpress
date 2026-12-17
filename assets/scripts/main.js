@@ -1,3 +1,5 @@
+import Splide from '@splidejs/splide';
+
 (() => {
   document.documentElement.classList.add('js');
   const html = document.documentElement;
@@ -53,65 +55,8 @@
     });
   }
 
-  function initCarousel(root) {
-    const track = root.querySelector('[data-carousel-track]');
-    const prev = root.querySelector('[data-carousel-prev]');
-    const next = root.querySelector('[data-carousel-next]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-
-    if (!track || !prev || !next) {
-      return;
-    }
-
-    function update() {
-      frame = 0;
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= max - 1;
-    }
-
-    function requestUpdate() {
-      if (!frame) {
-        frame = window.requestAnimationFrame(update);
-      }
-    }
-
-    function go(direction) {
-      const slide = track.firstElementChild;
-      if (!slide) {
-        return;
-      }
-
-      const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-      track.scrollBy({
-        left: direction * (slide.offsetWidth + gap),
-        behavior: reducedMotion.matches ? 'instant' : 'smooth',
-      });
-    }
-
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    track.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    track.addEventListener('keydown', (event) => {
-      if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
-        return;
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        go(-1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        go(1);
-      }
-    });
-
-    update();
-  }
-
-  document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+  // Options come from each carousel's data-splide attribute (see partials/components/carousel).
+  document.querySelectorAll('[data-carousel]').forEach((root) => new Splide(root).mount());
 
   function initTabs(root) {
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));

@@ -9,6 +9,7 @@ const terser = require('gulp-terser');
 const gulpIf = require('gulp-if');
 const { globSync } = require('glob');
 const log = require('fancy-log');
+const esbuild = require('esbuild');
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -34,11 +35,18 @@ function styles() {
     .pipe(dest(paths.global.stylesDest));
 }
 
+// Bundled so main.js can import npm packages (e.g. Splide).
 function scripts() {
-  return src(paths.global.scripts, { allowEmpty: true })
-    .pipe(gulpIf(isProd, terser()))
-    .pipe(rename('main.min.js'))
-    .pipe(dest(paths.global.scriptsDest));
+  return esbuild.build({
+    entryPoints: [paths.global.scripts],
+    outfile: `${paths.global.scriptsDest}/main.min.js`,
+    bundle: true,
+    format: 'iife',
+    target: 'es2019',
+    minify: isProd,
+    sourcemap: !isProd,
+    logLevel: 'warning',
+  });
 }
 
 function getBlockStyleEntries() {

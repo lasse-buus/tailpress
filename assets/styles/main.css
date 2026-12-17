@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@splidejs/splide/css/core";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -611,4 +612,40 @@ html:where(:not(.js)) [data-copy] {
 /* Tabs need JS; without it both panels show, so hide the tablist. */
 html:where(:not(.js)) [data-tabs] [role="tablist"] {
   display: none;
+}
+
+/*
+ * Carousel (Splide). Splide hides a carousel until its script mounts it. Before that, without JS,
+ * and in the block editor (which does not load main.js), show the slides as a scrollable row.
+ * Kept outside @layer so it beats Splide's unlayered core CSS.
+ */
+html:not(.js) .component-carousel {
+  visibility: visible;
+}
+
+.component-carousel:not(.is-initialized) .splide__track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.component-carousel:not(.is-initialized) .splide__list {
+  gap: 1rem;
+}
+
+.component-carousel:not(.is-initialized) .splide__slide {
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .component-carousel--per-view-2:not(.is-initialized) .splide__slide,
+  .component-carousel--per-view-3:not(.is-initialized) .splide__slide {
+    width: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .component-carousel--per-view-3:not(.is-initialized) .splide__slide {
+    width: calc((100% - 2rem) / 3);
+  }
 }
