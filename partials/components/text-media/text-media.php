@@ -20,7 +20,7 @@ $media_class = 'component-text-media__media m-0' . ($media_left ? ' md:order-fir
 <div<?php $args->the_attributes(); ?>>
     <div class="component-text-media__text flex flex-col gap-4">
         <?php if ($kicker !== '') : ?>
-            <p class="component-text-media__kicker m-0 inline-flex w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"><?php echo esc_html($kicker); ?></p>
+            <p class="component-text-media__kicker m-0 inline-flex w-fit border px-3 py-1 text-xs font-medium text-muted-foreground"><?php echo esc_html($kicker); ?></p>
         <?php endif; ?>
 
         <?php if ($title !== '') : ?>
@@ -48,7 +48,7 @@ $media_class = 'component-text-media__media m-0' . ($media_left ? ' md:order-fir
 
     <?php if ($image_id > 0) : ?>
         <figure class="<?php echo esc_attr($media_class); ?>">
-            <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy', 'class' => 'rounded-xl border w-full h-auto']); ?>
+            <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy', 'class' => 'border w-full h-auto']); ?>
         </figure>
     <?php endif; ?>
 </div>

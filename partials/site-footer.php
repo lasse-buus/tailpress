@@ -71,7 +71,7 @@ $active_socials = array_filter($social_links, static fn(array $item): bool => !e
 				<ul class="footer-socials flex items-center gap-2" aria-label="<?php esc_attr_e('Social links', 'tailpress'); ?>">
 					<?php foreach ($active_socials as $social) : ?>
 						<li>
-							<a href="<?php echo esc_url((string) $social['url']); ?>" class="inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-5 [&_svg]:fill-current" target="_blank" rel="noopener noreferrer">
+							<a href="<?php echo esc_url((string) $social['url']); ?>" class="inline-flex size-9 items-center justify-center border border-border text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-5 [&_svg]:fill-current" target="_blank" rel="noopener noreferrer">
 								<span class="sr-only"><?php echo esc_html((string) $social['label']); ?></span>
 								<?php echo wp_kses((string) $social['icon'], $social_icon_allowed_html); ?>
 							</a>

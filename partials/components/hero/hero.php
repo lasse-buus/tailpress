@@ -22,14 +22,14 @@ $inner_class = $image_id > 0
     : 'component-hero__inner';
 $copy_class = 'component-hero__copy flex flex-col gap-4' . ($align === 'center' ? ' items-center' : '');
 if ($args->get('has_background', false)) {
-    $copy_class .= ' rounded-xl bg-background/85 backdrop-blur p-8 max-w-2xl' . ($align === 'center' ? ' mx-auto' : '');
+    $copy_class .= ' bg-background/85 backdrop-blur p-8 max-w-2xl' . ($align === 'center' ? ' mx-auto' : '');
 }
 ?>
 <section<?php $args->the_attributes(); ?>>
     <div class="<?php echo esc_attr($inner_class); ?>">
         <div class="<?php echo esc_attr($copy_class); ?>">
         <?php if ($kicker !== '') : ?>
-            <p class="component-hero__kicker m-0 inline-flex w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"><?php echo esc_html($kicker); ?></p>
+            <p class="component-hero__kicker m-0 inline-flex w-fit border px-3 py-1 text-xs font-medium text-muted-foreground"><?php echo esc_html($kicker); ?></p>
         <?php endif; ?>
 
         <?php if ($title !== '') : ?>
@@ -60,7 +60,7 @@ if ($args->get('has_background', false)) {
 
         <?php if ($image_id > 0) : ?>
             <figure class="component-hero__media m-0">
-                <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy', 'class' => 'rounded-xl border']); ?>
+                <?php echo wp_get_attachment_image($image_id, $image_size, false, ['loading' => 'lazy', 'class' => 'border']); ?>
             </figure>
         <?php endif; ?>
     </div>

@@ -1,6 +1,6 @@
 <?php
 $card = (string) component('card', ['title' => 'T', 'description' => 'D']);
-tp_assert_contains('rounded-xl border bg-card text-card-foreground shadow-sm', $card, 'card root shadcn classes');
+tp_assert_contains('border bg-card text-card-foreground shadow-sm', $card, 'card root shadcn classes');
 tp_assert_contains('component-card__header', $card, 'card header');
 tp_assert_not_contains('component-card__content', $card, 'no content element without after_title');
 tp_assert_contains('component-card__content', (string) component('card', ['title' => 'T', 'after_title' => [component_html('<p>x</p>')]]), 'content element with after_title');
@@ -16,7 +16,7 @@ if ($ids) {
 }
 
 $hero = (string) component('hero', ['kicker' => 'K', 'title' => 'H', 'align' => 'center']);
-tp_assert(preg_match('/component-hero__kicker[^"]*rounded-full/', $hero) === 1, 'kicker pill');
+tp_assert(preg_match('/component-hero__kicker[^"]*rounded/', $hero) === 0, 'kicker is square');
 tp_assert_contains('text-center', $hero, 'center align');
 tp_assert_not_contains('lg:grid-cols-2', $hero, 'no grid without image');
 $img = (int) (get_posts(['post_type' => 'attachment', 'numberposts' => 1, 'fields' => 'ids'])[0] ?? 0);

@@ -17,7 +17,7 @@ $example_title = get_field('example_title') ?: __('Example block heading', 'tail
 $example_description = get_field('example_description') ?: __('This block follows the new TailPress block.json contract.', 'tailpress');
 
 $hero = component('hero', [
-    'class' => ['tailpress-example__hero', 'rounded-xl', 'border', 'bg-card', 'text-card-foreground', 'p-8', 'shadow-sm'],
+    'class' => ['tailpress-example__hero', 'border', 'bg-card', 'text-card-foreground', 'p-8', 'shadow-sm'],
     'kicker' => __('Component Library', 'tailpress'),
     'title' => $example_title,
     'description' => wpautop(esc_html($example_description)),
@@ -37,7 +37,7 @@ $hero = component('hero', [
 ]);
 
 $content_component = component('content', [
-    'class' => ['tailpress-example__content', 'mt-8', 'rounded-xl', 'border', 'bg-card', 'text-card-foreground', 'p-6'],
+    'class' => ['tailpress-example__content', 'mt-8', 'border', 'bg-card', 'text-card-foreground', 'p-6'],
     'title' => __('Content Component', 'tailpress'),
     'intro' => __('Reusable rich text section with optional actions.', 'tailpress'),
     'content' => wpautop(__('Use this component for body copy in custom blocks. It supports safe rich text rendering and CTA actions.', 'tailpress')),

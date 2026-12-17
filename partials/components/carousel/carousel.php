@@ -27,7 +27,7 @@ if ($label === '') {
 $slide_class = 'component-carousel__slide shrink-0 snap-start basis-full [&>*]:h-full'
     . ($per_view >= 2 ? ' md:basis-[calc((100%-1rem)/2)]' : '')
     . ($per_view >= 3 ? ' lg:basis-[calc((100%-2rem)/3)]' : '');
-$control_class = 'component-carousel__control inline-flex size-8 items-center justify-center rounded-full border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50';
+$control_class = 'component-carousel__control inline-flex size-8 items-center justify-center border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50';
 $svg = 'class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
 ?>
 <div<?php $args->the_attributes(); ?> data-carousel role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr($label); ?>">

@@ -5,7 +5,7 @@
  * @package TailPress
  */
 ?>
-<article <?php post_class('rounded-xl bg-card text-card-foreground p-8 shadow-sm ring-1 ring-border'); ?>>
+<article <?php post_class('bg-card text-card-foreground p-8 shadow-sm ring-1 ring-border'); ?>>
     <header class="mb-4">
         <h2 class="text-3xl font-bold tracking-tight text-card-foreground">
             <a href="<?php the_permalink(); ?>" class="hover:text-primary"><?php the_title(); ?></a>

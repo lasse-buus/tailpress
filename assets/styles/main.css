@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -66,10 +66,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
 }
 
 @layer base {
@@ -103,7 +103,6 @@ body.menu-open {
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
-  border-radius: var(--radius-md);
   background: transparent;
   color: var(--foreground);
   line-height: 1;
@@ -490,7 +489,6 @@ html.js .site-menu-list .submenu-toggle[aria-expanded="true"] + .sub-menu {
     z-index: 10;
     min-width: 12rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
     padding: 0.25rem;
     margin: 0;
     background: var(--popover);
@@ -515,7 +513,6 @@ html.js .site-menu-list .submenu-toggle[aria-expanded="true"] + .sub-menu {
 
   .site-menu-list .sub-menu a {
     padding: 0.5rem 0.75rem;
-    border-radius: var(--radius-sm);
     color: var(--popover-foreground);
   }
 
