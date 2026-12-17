@@ -81,3 +81,20 @@ if ($tp_admins) {
     }
     tp_assert(user_can((int) $tp_admins[0], 'update_themes'), 'admin can still update themes');
 }
+
+// "Check again" (force-check) skips the cached answer.
+add_filter('pre_http_request', $tp_mock_http, 10, 3);
+$tp_release_body = [
+    'tag_name' => 'v99.0.0',
+    'html_url' => 'https://example.test/r',
+    'assets' => [['name' => 'tailpress.zip', 'browser_download_url' => 'https://example.test/tailpress.zip']],
+];
+set_site_transient('tailpress_latest_release', ['version' => $tp_version, 'package' => 'https://example.test/old.zip', 'url' => ''], HOUR_IN_SECONDS);
+$t = apply_filters('pre_set_site_transient_update_themes', (object) ['response' => [], 'no_update' => []]);
+tp_assert(!isset($t->response[$tp_slug]), 'cached answer used without force-check');
+$_GET['force-check'] = '1';
+$t = apply_filters('pre_set_site_transient_update_themes', (object) ['response' => [], 'no_update' => []]);
+unset($_GET['force-check']);
+tp_assert(($t->response[$tp_slug]['new_version'] ?? '') === '99.0.0', 'force-check fetches the latest release');
+remove_filter('pre_http_request', $tp_mock_http, 10);
+delete_site_transient('tailpress_latest_release');

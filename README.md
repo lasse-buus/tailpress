@@ -44,6 +44,6 @@ Sites get the theme from GitHub releases and update from **Dashboard → Updates
 2. Commit, then tag and push: `git tag v1.2.0 && git push origin main v1.2.0`.
 3. The release workflow checks that the tag matches `style.css` and builds `tailpress.zip`, then publishes the release.
 
-Each site checks for new releases at most every 6 hours. **Check again** on the Updates page skips the wait. Sites on 1.1.0 or older don't have the updater yet: install the latest release on each of them once.
+WordPress checks for new releases twice a day, and at most hourly when you open the Themes page. To see a new release right away, click **Check again** under **Dashboard → Updates**. The Themes page has no such button. Sites on 1.1.0 or older don't have the updater yet: install the latest release on each of them once.
 
 Code only changes through this repo. The theme turns off the theme and plugin file editors in wp-admin, and each update replaces the whole theme folder.

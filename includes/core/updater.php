@@ -42,8 +42,10 @@ function tailpress_latest_release(bool $force = false): ?array
         }
     }
 
-    // Cache failures for a shorter time so GitHub's unauthenticated rate limit is never hit.
-    set_site_transient('tailpress_latest_release', $release ?? [], $release ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS);
+    // WordPress already decides how often to check (twice a day, hourly on the Themes page).
+    // This short cache only stops repeat calls within one check, well under GitHub's
+    // unauthenticated limit of 60 requests an hour.
+    set_site_transient('tailpress_latest_release', $release ?? [], 15 * MINUTE_IN_SECONDS);
 
     return $release;
 }
